@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>DTMF – Dual Tone Multi Frequency</title>
+<style>
+  #dtmf {
+  }
+
+  #dtmf::after {
+    clear: both;
+    display: block;
+    content: '';
+  }
+
+  #dtmf input[type='button'] {
+    width: 64px;
+    height: 64px;
+    margin: 4px;
+    float: left;
+  }
+
+  #dtmf input[type='button']:nth-child(5),
+  #dtmf input[type='button']:nth-child(9),
+  #dtmf input[type='button']:nth-child(13) {
+    clear: left;
+  }
+</style>
+</head>
+<body>
+<div id="dtmf"></div>
+<script src="../src/dtmf.js?0.1Nic"></script>
+<script>
+  let container = document.querySelector('#dtmf');
+  let context = new AudioContext();
+  let tones = FREQUENCIES_KEYS.map(key => new DTMFToneSound({ context, key }));
+
+  tones.forEach(tone => {
+    let button = document.createElement('input');
+    button.type = 'button';
+    button.value = tone.key;
+    button.addEventListener('mousedown', () => tone.start());
+    container.appendChild(button);
+  });
+
+  addEventListener('mouseup', () => {
+    for (let tone of tones) {
+      tone.stop();
+    }
+  });
+
+  // Sequenzer Test
+  let sequencer = new DTMFSequencer({ duration: 250, pause: 125 });
+  let sequenceInput = document.createElement('input');
+  let sequencePlayButton = document.createElement('input');
+  let sequenceFieldset = document.createElement('fieldset');
+  let sequenceFieldsetLegend = document.createElement('legend');
+
+  sequenceInput.type = 'text';
+  sequenceInput.size = 50;
+  sequenceInput.value = '3212333,222,333,3212333322321';
+
+  sequencePlayButton.type = 'button';
+  sequencePlayButton.value = 'Play';
+
+  sequencePlayButton.addEventListener('click', () => {
+    sequencer.parse(sequenceInput.value);
+    sequencer.play()
+      .then(() => alert('Done!'))
+      .catch(e => alert(e));
+  });
+
+  sequenceFieldsetLegend.appendChild(document.createTextNode('Sequencer Test'));
+  sequenceFieldset.appendChild(sequenceFieldsetLegend);
+  sequenceFieldset.appendChild(sequenceInput);
+  sequenceFieldset.appendChild(sequencePlayButton);
+
+  document.body.appendChild(sequenceFieldset);
+</script>
+<strong>Operators</strong>
+<ul>
+  <li>, = Pause</li>
+  <li>- = Hold</li>
+  <li>+ = Combine</li>
+</ul>
+</body>
+</html>

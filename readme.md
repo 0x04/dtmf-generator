@@ -1,0 +1,15 @@
+# Keypad
+
+## Layout
+
+1 2 3 A
+4 5 6 B
+7 8 9 C
+\* 0 # D
+
+# Sequencer
+
+* `,` Pause
+* `-` Hold
+* `+` Combine
+* `~` Half Tone
