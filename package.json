@@ -1,0 +1,22 @@
+{
+  "name": "dtmf",
+  "version": "1.0.0",
+  "description": "A DTMF tone generator",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "dtmf",
+    "tone",
+    "generator"
+  ],
+  "author": "Oliver Kühn <ok@0x04.de>",
+  "license": "MIT",
+  "devDependencies": {
+    "@commitlint/cli": "^20.4.1",
+    "@commitlint/config-conventional": "^20.4.1",
+    "husky": "^9.1.7"
+  }
+}
